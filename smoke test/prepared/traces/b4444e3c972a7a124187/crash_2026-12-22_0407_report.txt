@@ -1,0 +1,23 @@
+#0 dump_stack_lvl lib/dump_stack.c
+#1 print_address_description mm/kasan/report.c [inline]
+#2 print_report mm/kasan/report.c
+#3 kasan_report mm/kasan/report.c
+#4 check_region_inline mm/kasan/generic.c:-1 [inline]
+#5 kasan_check_range mm/kasan/generic.c
+#6 instrument_atomic_read include/linux/instrumented.h [inline]
+#7 atomic_read include/linux/atomic/atomic-instrumented.h [inline]
+#8 get_pages fs/f2fs/f2fs.h [inline]
+#9 f2fs_write_end_io fs/f2fs/data.c
+#10 blk_update_request block/blk-mq.c
+#11 blk_mq_end_request block/blk-mq.c
+#12 lo_rw_aio_complete drivers/block/loop.c [inline]
+#13 lo_rw_aio drivers/block/loop.c
+#14 do_req_filebacked drivers/block/loop.c:-1 [inline]
+#15 loop_handle_cmd drivers/block/loop.c [inline]
+#16 loop_process_work drivers/block/loop.c
+#17 process_one_work kernel/workqueue.c [inline]
+#18 process_scheduled_works kernel/workqueue.c
+#19 worker_thread kernel/workqueue.c
+#20 kthread kernel/kthread.c
+#21 ret_from_fork arch/x86/kernel/process.c
+#22 ret_from_fork_asm arch/x86/entry/entry_64.S

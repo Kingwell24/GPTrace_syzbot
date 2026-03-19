@@ -1,0 +1,6 @@
+BUG: KASAN: null-ptr-deref in instrument_atomic_read include/linux/instrumented.h [inline]
+BUG: KASAN: null-ptr-deref in _test_bit include/asm-generic/bitops/instrumented-non-atomic.h [inline]
+BUG: KASAN: null-ptr-deref in PageCompound include/linux/page-flags.h [inline]
+BUG: KASAN: null-ptr-deref in io_buffer_account_pin io_uring/rsrc.c [inline]
+BUG: KASAN: null-ptr-deref in io_sqe_buffer_register io_uring/rsrc.c
+Read of size 8 at addr 0000000000000000 by task syz.0.17/6065

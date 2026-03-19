@@ -1,0 +1,16 @@
+#0 __dump_stack lib/dump_stack.c [inline]
+#1 dump_stack_lvl lib/dump_stack.c
+#2 print_report mm/kasan/report.c
+#3 kasan_report mm/kasan/report.c
+#4 kasan_check_range mm/kasan/generic.c
+#5 instrument_atomic_read_write include/linux/instrumented.h [inline]
+#6 atomic_long_sub_and_test include/linux/atomic/atomic-instrumented.h [inline]
+#7 put_cred_many include/linux/cred.h [inline]
+#8 put_cred include/linux/cred.h [inline]
+#9 io_unregister_personality io_uring/register.c [inline]
+#10 __io_uring_register io_uring/register.c [inline]
+#11 __do_sys_io_uring_register io_uring/register.c [inline]
+#12 __se_sys_io_uring_register io_uring/register.c
+#13 do_syscall_x64 arch/x86/entry/common.c [inline]
+#14 do_syscall_64 arch/x86/entry/common.c
+#15 entry_SYSCALL_64_after_hwframe

@@ -1,0 +1,9 @@
+https://syzkaller.appspot.com/bug?extid=ea1cd4aa4d1e98458a55
+KASAN: use-after-free Write in iomap_write_end iomap	
+22				
+6	
+46d	
+46d	
+27/29	
+never	
+faddeb848305 gfs2: Fix use-after-free in iomap inline data write path

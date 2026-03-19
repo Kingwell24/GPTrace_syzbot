@@ -1,0 +1,27 @@
+#0 dump_stack_lvl lib/dump_stack.c
+#1 print_address_description mm/kasan/report.c [inline]
+#2 print_report mm/kasan/report.c
+#3 kasan_report mm/kasan/report.c
+#4 check_region_inline mm/kasan/generic.c:-1 [inline]
+#5 kasan_check_range mm/kasan/generic.c
+#6 instrument_atomic_read include/linux/instrumented.h [inline]
+#7 atomic_read include/linux/atomic/atomic-instrumented.h [inline]
+#8 get_pages fs/f2fs/f2fs.h [inline]
+#9 f2fs_write_end_io fs/f2fs/data.c
+#10 blk_update_request block/blk-mq.c
+#11 blk_mq_end_request block/blk-mq.c
+#12 blk_complete_reqs block/blk-mq.c [inline]
+#13 blk_done_softirq block/blk-mq.c
+#14 handle_softirqs kernel/softirq.c
+#15 __do_softirq kernel/softirq.c [inline]
+#16 __local_bh_enable_ip kernel/softirq.c
+#17 local_bh_enable include/linux/bottom_half.h [inline]
+#18 spin_unlock_bh include/linux/spinlock_rt.h [inline]
+#19 ptr_ring_consume_bh include/linux/ptr_ring.h [inline]
+#20 wg_packet_encrypt_worker drivers/net/wireguard/send.c
+#21 process_one_work kernel/workqueue.c [inline]
+#22 process_scheduled_works kernel/workqueue.c
+#23 worker_thread kernel/workqueue.c
+#24 kthread kernel/kthread.c
+#25 ret_from_fork arch/x86/kernel/process.c
+#26 ret_from_fork_asm arch/x86/entry/entry_64.S

@@ -1,0 +1,19 @@
+BUG: KASAN: slab-use-after-free in instrument_atomic_read include/linux/instrumented.h [inline]
+BUG: KASAN: slab-use-after-free in atomic_read include/linux/atomic/atomic-instrumented.h [inline]
+BUG: KASAN: slab-use-after-free in get_pages fs/f2fs/f2fs.h [inline]
+BUG: KASAN: slab-use-after-free in f2fs_write_end_io fs/f2fs/data.c
+Read of size 4 at addr ffff88804357d170 by task kworker/u4/45
+Workqueue: loop0 loop_workfn
+Second to last potentially related work creation:
+The buggy address belongs to the object at ffff88804357c000
+which belongs to the cache kmalloc-8k of size 8192
+The buggy address is located 4464 bytes inside of
+The buggy address belongs to the physical page:
+page: refcount:0 mapcount:0 mapping:0000000000000000 index:0x0 pfn:0x43578
+head: order:3 mapcount:0 entire_mapcount:0 nr_pages_mapped:0 pincount:0
+page_type: f5(slab)
+page dumped because: kasan: bad access detected
+page_owner tracks the page as allocated
+page last free pid 4363 tgid 4363 stack trace:
+Memory state around the buggy address:
+^

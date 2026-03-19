@@ -1,0 +1,9 @@
+BUG: KASAN: null-ptr-deref in instrument_atomic_read_write include/linux/instrumented.h [inline]
+BUG: KASAN: null-ptr-deref in atomic_long_sub_and_test include/linux/atomic/atomic-instrumented.h [inline]
+BUG: KASAN: null-ptr-deref in put_cred_many include/linux/cred.h [inline]
+BUG: KASAN: null-ptr-deref in put_cred include/linux/cred.h [inline]
+BUG: KASAN: null-ptr-deref in io_unregister_personality io_uring/register.c [inline]
+BUG: KASAN: null-ptr-deref in __io_uring_register io_uring/register.c [inline]
+BUG: KASAN: null-ptr-deref in __do_sys_io_uring_register io_uring/register.c [inline]
+BUG: KASAN: null-ptr-deref in __se_sys_io_uring_register io_uring/register.c
+Write of size 8 at addr 0000000000000406 by task syz.2.1024/8794

@@ -1,0 +1,10 @@
+BUG: KASAN: use-after-free in iomap_write_end_inline fs/iomap/buffered-io.c [inline]
+BUG: KASAN: use-after-free in iomap_write_end fs/iomap/buffered-io.c
+Write of size 1 at addr ffff888012f6e9d3 by task syz.0.0/5329
+The buggy address belongs to the physical page:
+page: refcount:0 mapcount:0 mapping:0000000000000000 index:0x92c pfn:0x12f6e
+page dumped because: kasan: bad access detected
+page_owner tracks the page as freed
+page last free pid 74 tgid 74 stack trace:
+Memory state around the buggy address:
+^

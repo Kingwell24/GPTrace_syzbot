@@ -1,0 +1,13 @@
+BUG: KASAN: use-after-free in instrument_atomic_read include/linux/instrumented.h [inline]
+BUG: KASAN: use-after-free in atomic_read include/linux/atomic/atomic-instrumented.h [inline]
+BUG: KASAN: use-after-free in get_pages fs/f2fs/f2fs.h [inline]
+BUG: KASAN: use-after-free in f2fs_write_end_io fs/f2fs/data.c
+Read of size 4 at addr ffff8880321216f0 by task kworker/u8/6544
+Workqueue: events_unbound nsim_dev_trap_report_work
+The buggy address belongs to the physical page:
+page: refcount:0 mapcount:0 mapping:0000000000000000 index:0x0 pfn:0x32121
+page dumped because: kasan: bad access detected
+page_owner tracks the page as freed
+page last free pid 7133 tgid 7133 stack trace:
+Memory state around the buggy address:
+^

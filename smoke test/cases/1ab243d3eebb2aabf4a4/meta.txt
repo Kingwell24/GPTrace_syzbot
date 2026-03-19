@@ -1,0 +1,10 @@
+https://syzkaller.appspot.com/bug?extid=1ab243d3eebb2aabf4a4
+KASAN: null-ptr-deref Read in io_sqe_buffer_register 
+io-uring	
+11		
+54	
+190d	
+194d	
+2/29	
+never	
+fixup: mm/gup: remove record_subpages()

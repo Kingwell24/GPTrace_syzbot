@@ -1,0 +1,16 @@
+*** a/local_llm_api.py
+--- b/local_llm_api.py
+@@
+         case LocalModel.dunzhang_stella_en_1_5b_v5:
+             return Local_Client(
+                 model="dunzhang/stella_en_1.5B_v5",
+-                token_limit=131072,
++                # Stella's model card recommends max_length=512.
++                # Using 131072 here is unnecessarily expensive and can hurt
++                # memory usage / throughput during local embedding.
++                token_limit=512,
+                 batch_size=2,
+                 prompt_name="s2s_query",
+                 prompt=None,
+                 dimension=dim,
+             )

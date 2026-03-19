@@ -1,0 +1,16 @@
+#0 dump_stack_lvl lib/dump_stack.c
+#1 kasan_report mm/kasan/report.c
+#2 check_region_inline mm/kasan/generic.c:-1 [inline]
+#3 kasan_check_range mm/kasan/generic.c
+#4 instrument_atomic_read include/linux/instrumented.h [inline]
+#5 _test_bit include/asm-generic/bitops/instrumented-non-atomic.h [inline]
+#6 PageCompound include/linux/page-flags.h [inline]
+#7 io_buffer_account_pin io_uring/rsrc.c [inline]
+#8 io_sqe_buffer_register io_uring/rsrc.c
+#9 io_sqe_buffers_register io_uring/rsrc.c
+#10 __io_uring_register io_uring/register.c [inline]
+#11 __do_sys_io_uring_register io_uring/register.c [inline]
+#12 __se_sys_io_uring_register io_uring/register.c
+#13 do_syscall_x64 arch/x86/entry/syscall_64.c [inline]
+#14 do_syscall_64 arch/x86/entry/syscall_64.c
+#15 entry_SYSCALL_64_after_hwframe

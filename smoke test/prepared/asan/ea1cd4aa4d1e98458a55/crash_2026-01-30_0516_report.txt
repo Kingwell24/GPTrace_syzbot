@@ -1,0 +1,15 @@
+loop0: detected capacity change from 0 to 32768
+gfs2: fsid=syz:syz: Trying to join cluster "lock_nolock", "syz:syz"
+gfs2: fsid=syz:syz: Now mounting FS (format 1801)...
+gfs2: fsid=syz:syz.0: journal 0 mapped with 1 extents in 0ms
+gfs2: fsid=syz:syz.0: first mount done, others may mount
+BUG: KASAN: use-after-free in iomap_write_end_inline fs/iomap/buffered-io.c [inline]
+BUG: KASAN: use-after-free in iomap_write_end fs/iomap/buffered-io.c
+Write of size 1 at addr ffff888012eb7902 by task syz.0.0/5322
+The buggy address belongs to the physical page:
+page: refcount:0 mapcount:0 mapping:0000000000000000 index:0x92c pfn:0x12eb7
+page dumped because: kasan: bad access detected
+page_owner tracks the page as freed
+page last free pid 74 tgid 74 stack trace:
+Memory state around the buggy address:
+^

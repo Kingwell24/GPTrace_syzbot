@@ -1,0 +1,14 @@
+F2FS-fs (loop5): Stopped filesystem due to reason: 3
+BUG: KASAN: use-after-free in instrument_atomic_read include/linux/instrumented.h [inline]
+BUG: KASAN: use-after-free in atomic_read include/linux/atomic/atomic-instrumented.h [inline]
+BUG: KASAN: use-after-free in get_pages fs/f2fs/f2fs.h [inline]
+BUG: KASAN: use-after-free in f2fs_write_end_io fs/f2fs/data.c
+Read of size 4 at addr ffff8880693bd6f0 by task kworker/1/44
+Workqueue: wg-crypt-wg1 wg_packet_encrypt_worker
+The buggy address belongs to the physical page:
+page: refcount:0 mapcount:0 mapping:0000000000000000 index:0xffff8880693bd140 pfn:0x693bd
+page dumped because: kasan: bad access detected
+page_owner tracks the page as freed
+page last free pid 14188 tgid 14188 stack trace:
+Memory state around the buggy address:
+^

@@ -1,0 +1,61 @@
+=================================================================
+==316010==ERROR: AddressSanitizer: heap-buffer-overflow on address 0xf4002fe0 at pc 0xf7f6c8cc bp 0xffffc8a8 sp 0xffffc89c
+READ of size 1 at 0xf4002fe0 thread T0
+    #0 0xf7f6c8cb in skip_comment /freetype-2.5.3/src/psaux/psobjs.c:299:12
+    #1 0xf7f6c8cb in skip_spaces /freetype-2.5.3/src/psaux/psobjs.c:321
+    #2 0xf7f52fd4 in ps_parser_skip_spaces /freetype-2.5.3/src/psaux/psobjs.c:611:5
+    #3 0xf7f52fd4 in ps_parser_to_token /freetype-2.5.3/src/psaux/psobjs.c:632
+    #4 0xf7f54c86 in ps_parser_load_field /freetype-2.5.3/src/psaux/psobjs.c:1065:7
+    #5 0xf7db7db6 in t1_load_keyword /freetype-2.5.3/src/type1/t1load.c:1014:17
+    #6 0xf7db7db6 in parse_dict /freetype-2.5.3/src/type1/t1load.c:2001
+    #7 0xf7da2513 in T1_Open_Face /freetype-2.5.3/src/type1/t1load.c:2109:13
+    #8 0xf7da2513 in T1_Face_Init /freetype-2.5.3/src/type1/t1objs.c:339
+    #9 0xf7ce1ddd in open_face /freetype-2.5.3/src/base/ftobjs.c:1191:15
+    #10 0xf7cdd323  (/project/src/lib/libfreetype.so.6+0x23323)
+    #11 0xf7cdc433  (/project/src/lib/libfreetype.so.6+0x22433)
+    #12 0x817e823 in FreeTypeFace::FreeTypeFace(FreeTypeLibrary const&, char const*) /ttf_bin/char2svg.cpp:134:20
+    #13 0x817e823 in OutlinePrinter::OutlinePrinter(char const*) /ttf_bin/char2svg.cpp:204
+    #14 0x817d6c1 in main /ttf_bin/char2svg.cpp:484:20
+    #15 0xf7733518  (/lib32/libc.so.6+0x21518)
+    #16 0xf77335f2 in __libc_start_main (/lib32/libc.so.6+0x215f2)
+    #17 0x8061b9d in _start (/project/src/bin/char2svg+0x8061b9d)
+
+0xf4002fe0 is located 0 bytes to the right of 5856-byte region [0xf4001900,0xf4002fe0)
+allocated by thread T0 here:
+    #0 0x81322cf in malloc (/project/src/bin/char2svg+0x81322cf)
+    #1 0xf7ccb86e  (/project/src/lib/libfreetype.so.6+0x1186e)
+
+SUMMARY: AddressSanitizer: heap-buffer-overflow /freetype-2.5.3/src/psaux/psobjs.c:299:12 in skip_comment
+Shadow bytes around the buggy address:
+  0x3e8005a0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x3e8005b0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x3e8005c0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x3e8005d0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x3e8005e0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+=>0x3e8005f0: 00 00 00 00 00 00 00 00 00 00 00 00[fa]fa fa fa
+  0x3e800600: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x3e800610: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x3e800620: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x3e800630: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x3e800640: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+  Shadow gap:              cc
+==316010==ABORTING

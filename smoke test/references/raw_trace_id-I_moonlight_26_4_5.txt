@@ -1,0 +1,23 @@
+#0  0xf7fc4579 in __kernel_vsyscall ()
+#1  0xf7799eb7 in ?? () from /lib32/libc.so.6
+#2  0xf77494c5 in raise () from /lib32/libc.so.6
+#3  0xf77323ac in abort () from /lib32/libc.so.6
+#4  0x0815f276 in __sanitizer::Abort() ()
+#5  0x0815d377 in __sanitizer::Die() ()
+#6  0x08138f8f in __asan::ReportGenericError(unsigned long, unsigned long, unsigned long, unsigned long, bool, unsigned long, unsigned int, bool) [clone .part.13] ()
+#7  0x0814158a in __asan_report_load1 ()
+#8  0xf7f6c8cc in skip_comment (acur=<optimized out>, limit=<optimized out>) at /freetype-2.5.3/src/psaux/psobjs.c:299
+#9  skip_spaces (acur=<optimized out>, limit=<optimized out>) at /freetype-2.5.3/src/psaux/psobjs.c:321
+#10 0xf7f52fd5 in ps_parser_skip_spaces (parser=0xffffd3b0) at /freetype-2.5.3/src/psaux/psobjs.c:611
+#11 ps_parser_to_token (parser=0xffffd3b0, token=<optimized out>) at /freetype-2.5.3/src/psaux/psobjs.c:632
+#12 0xf7f54c87 in ps_parser_load_field (parser=<optimized out>, field=<optimized out>, objects=<optimized out>, max_objects=<optimized out>, pflags=<optimized out>) at /freetype-2.5.3/src/psaux/psobjs.c:1065
+#13 0xf7db7db7 in t1_load_keyword (face=<optimized out>, loader=<optimized out>, field=<optimized out>) at /freetype-2.5.3/src/type1/t1load.c:1014
+#14 parse_dict (face=<optimized out>, loader=<optimized out>, base=<optimized out>, size=<optimized out>) at /freetype-2.5.3/src/type1/t1load.c:2001
+#15 0xf7da2514 in T1_Open_Face (face=<optimized out>) at /freetype-2.5.3/src/type1/t1load.c:2109
+#16 T1_Face_Init (stream=<optimized out>, t1face=<optimized out>, face_index=316010, num_params=<optimized out>, params=<optimized out>) at /freetype-2.5.3/src/type1/t1objs.c:339
+#17 0xf7ce1dde in open_face (driver=<optimized out>, astream=<optimized out>, external_stream=0 '\000', face_index=0, num_params=0, params=0x0, aface=0xffffd830) at /freetype-2.5.3/src/base/ftobjs.c:1191
+#18 0xf7cdd324 in FT_Open_Face (library=<optimized out>, args=<optimized out>, face_index=<optimized out>, aface=<optimized out>) at /freetype-2.5.3/src/base/ftobjs.c:2123
+#19 0xf7cdc434 in FT_New_Face (library=<optimized out>, pathname=<optimized out>, face_index=316010, aface=0x6) at /freetype-2.5.3/src/base/ftobjs.c:1254
+#20 0x0817e824 in FreeTypeFace::FreeTypeFace (this=0xffffda54, library=..., filename=0x0) at char2svg.cpp:134
+#21 OutlinePrinter::OutlinePrinter (this=0xffffda50, filename=0xffffdde6 "/project/clean_inputs/input_11.ttf") at char2svg.cpp:204
+#22 0x0817d6c2 in main (argc=<optimized out>, argv=<optimized out>) at char2svg.cpp:484

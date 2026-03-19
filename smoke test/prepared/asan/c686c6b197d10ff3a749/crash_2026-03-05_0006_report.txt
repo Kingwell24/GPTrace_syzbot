@@ -1,0 +1,4 @@
+BUG: KMSAN: uninit-value in nl80211_send_pmsr_ftm_capa net/wireless/nl80211.c [inline]
+BUG: KMSAN: uninit-value in nl80211_send_pmsr_capa net/wireless/nl80211.c
+Uninit was stored to memory at:
+Tainted: [W]=WARN, [L]=SOFTLOCKUP

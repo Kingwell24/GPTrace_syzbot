@@ -1,0 +1,55 @@
+[project]
+name = "gptrace"
+version = "0.1.0"
+description = "GPTrace: Effective Crash Deduplication Using LLM Embeddings"
+readme = "README.md"
+authors = [
+    { name = "Patrick Herter", email = "patrick.herter@aisec.fraunhofer.de" }
+]
+requires-python = ">=3.11"
+dependencies = [
+    "datasets>=3.1.0",
+    "hdbscan>=0.8.38.post1",
+    "numpy>=2.1.1",
+    "openai>=1.50.0",
+    "scikit-learn>=1.5.2",
+    "sentence-transformers>=3.3.0",
+    "tiktoken>=0.7.0",
+    "tqdm>=4.66.5",
+]
+classifiers = ["Private :: Do Not Upload"]
+license = "Apache-2.0"
+
+[project.scripts]
+gptrace = "gptrace:main"
+collect_data = "collect_data:main"
+
+[build-system]
+requires = ["uv_build>=0.9.10,<0.10.0"]
+build-backend = "uv_build"
+
+[tool.ruff]
+line-length = 88
+
+[tool.ruff.lint]
+select = [
+    # pycodestyle
+    "E",
+    # Pyflakes
+    "F",
+    # pyupgrade
+    "UP",
+    # flake8-bugbear
+    "B",
+    # isort
+    "I",
+    # pydocstyle
+    "D",
+]
+ignore = ["D203", "D213"]
+
+[dependency-groups]
+dev = [
+    "mypy>=1.18.2",
+    "types-tqdm>=4.67.0.20250809",
+]

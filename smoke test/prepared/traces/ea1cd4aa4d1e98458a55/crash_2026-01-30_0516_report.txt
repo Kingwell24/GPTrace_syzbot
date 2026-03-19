@@ -1,0 +1,25 @@
+#0 dump_stack_lvl lib/dump_stack.c
+#1 print_address_description mm/kasan/report.c [inline]
+#2 print_report mm/kasan/report.c
+#3 kasan_report mm/kasan/report.c
+#4 check_region_inline mm/kasan/generic.c:-1 [inline]
+#5 kasan_check_range mm/kasan/generic.c
+#6 __asan_memcpy mm/kasan/shadow.c
+#7 iomap_write_end_inline fs/iomap/buffered-io.c [inline]
+#8 iomap_write_end fs/iomap/buffered-io.c
+#9 iomap_write_iter fs/iomap/buffered-io.c [inline]
+#10 iomap_file_buffered_write fs/iomap/buffered-io.c
+#11 gfs2_file_buffered_write fs/gfs2/file.c
+#12 gfs2_file_write_iter fs/gfs2/file.c
+#13 iter_file_splice_write fs/splice.c
+#14 do_splice_from fs/splice.c [inline]
+#15 direct_splice_actor fs/splice.c
+#16 splice_direct_to_actor fs/splice.c
+#17 do_splice_direct_actor fs/splice.c [inline]
+#18 do_splice_direct fs/splice.c
+#19 do_sendfile fs/read_write.c
+#20 __do_sys_sendfile64 fs/read_write.c [inline]
+#21 __se_sys_sendfile64 fs/read_write.c
+#22 do_syscall_x64 arch/x86/entry/syscall_64.c [inline]
+#23 do_syscall_64 arch/x86/entry/syscall_64.c
+#24 entry_SYSCALL_64_after_hwframe

@@ -1,0 +1,10 @@
+https://syzkaller.appspot.com/bug?extid=092bbab7da235a02a03a
+KASAN: null-ptr-deref Write in sys_io_uring_register 
+mm	
+12
+15	
+461d	
+468d	
+1/29	
+never	
+xarray-extract-helper-from-__xa_insertcmpxchg-fix

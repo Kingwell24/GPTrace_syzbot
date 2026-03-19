@@ -1,0 +1,100 @@
+==================================================================
+BUG: KASAN: use-after-free in instrument_atomic_read include/linux/instrumented.h:68 [inline]
+BUG: KASAN: use-after-free in atomic_read include/linux/atomic/atomic-instrumented.h:32 [inline]
+BUG: KASAN: use-after-free in get_pages fs/f2fs/f2fs.h:2718 [inline]
+BUG: KASAN: use-after-free in f2fs_write_end_io+0xdab/0xfd0 fs/f2fs/data.c:364
+Read of size 4 at addr ffff8880321216f0 by task kworker/u8:15/6544
+
+CPU: 1 UID: 0 PID: 6544 Comm: kworker/u8:15 Not tainted syzkaller #0 PREEMPT_{RT,(full)} 
+Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 01/13/2026
+Workqueue: events_unbound nsim_dev_trap_report_work
+Call Trace:
+ <TASK>
+ dump_stack_lvl+0xe8/0x150 lib/dump_stack.c:120
+ print_address_description mm/kasan/report.c:378 [inline]
+ print_report+0xba/0x230 mm/kasan/report.c:482
+ kasan_report+0x117/0x150 mm/kasan/report.c:595
+ check_region_inline mm/kasan/generic.c:-1 [inline]
+ kasan_check_range+0x264/0x2c0 mm/kasan/generic.c:200
+ instrument_atomic_read include/linux/instrumented.h:68 [inline]
+ atomic_read include/linux/atomic/atomic-instrumented.h:32 [inline]
+ get_pages fs/f2fs/f2fs.h:2718 [inline]
+ f2fs_write_end_io+0xdab/0xfd0 fs/f2fs/data.c:364
+ blk_update_request+0x57e/0xe60 block/blk-mq.c:1007
+ blk_mq_end_request+0x3e/0x70 block/blk-mq.c:1169
+ blk_complete_reqs block/blk-mq.c:1244 [inline]
+ blk_done_softirq+0x10a/0x160 block/blk-mq.c:1249
+ handle_softirqs+0x1de/0x640 kernel/softirq.c:622
+ __do_softirq kernel/softirq.c:656 [inline]
+ __local_bh_enable_ip+0x170/0x2b0 kernel/softirq.c:302
+ local_bh_enable include/linux/bottom_half.h:33 [inline]
+ __alloc_skb+0x1b7/0x390 net/core/skbuff.c:674
+ alloc_skb include/linux/skbuff.h:1383 [inline]
+ nsim_dev_trap_skb_build drivers/net/netdevsim/dev.c:818 [inline]
+ nsim_dev_trap_report drivers/net/netdevsim/dev.c:875 [inline]
+ nsim_dev_trap_report_work+0x29f/0xbc0 drivers/net/netdevsim/dev.c:921
+ process_one_work kernel/workqueue.c:3257 [inline]
+ process_scheduled_works+0xaec/0x17a0 kernel/workqueue.c:3340
+ worker_thread+0xda6/0x1360 kernel/workqueue.c:3421
+ kthread+0x726/0x8b0 kernel/kthread.c:463
+ ret_from_fork+0x51b/0xa40 arch/x86/kernel/process.c:158
+ ret_from_fork_asm+0x1a/0x30 arch/x86/entry/entry_64.S:246
+ </TASK>
+
+The buggy address belongs to the physical page:
+page: refcount:0 mapcount:0 mapping:0000000000000000 index:0x0 pfn:0x32121
+flags: 0x80000000000000(node=0|zone=1)
+raw: 0080000000000000 0000000000000000 00000000ffffffff 0000000000000000
+raw: 0000000000000000 0000000000000000 00000000ffffffff 0000000000000000
+page dumped because: kasan: bad access detected
+page_owner tracks the page as freed
+page last allocated via order 2, migratetype Unmovable, gfp_mask 0x40dc0(GFP_KERNEL|__GFP_ZERO|__GFP_COMP), pid 8119, tgid 8118 (syz.8.272), ts 405952987557, free_ts 407562340495
+ set_page_owner include/linux/page_owner.h:32 [inline]
+ post_alloc_hook+0x228/0x280 mm/page_alloc.c:1884
+ prep_new_page mm/page_alloc.c:1892 [inline]
+ get_page_from_freelist+0x28bb/0x2950 mm/page_alloc.c:3945
+ __alloc_frozen_pages_noprof+0x18d/0x380 mm/page_alloc.c:5240
+ alloc_pages_mpol+0xd1/0x380 mm/mempolicy.c:2486
+ ___kmalloc_large_node+0x4e/0x150 mm/slub.c:5598
+ __kmalloc_large_noprof+0x1a/0x90 mm/slub.c:5619
+ kmalloc_noprof include/linux/slab.h:954 [inline]
+ kzalloc_noprof include/linux/slab.h:1094 [inline]
+ f2fs_fill_super+0x5a/0x6e30 fs/f2fs/super.c:4895
+ get_tree_bdev_flags+0x431/0x4f0 fs/super.c:1691
+ vfs_get_tree+0x92/0x2a0 fs/super.c:1751
+ fc_mount fs/namespace.c:1199 [inline]
+ do_new_mount_fc fs/namespace.c:3636 [inline]
+ do_new_mount+0x329/0xa50 fs/namespace.c:3712
+ do_mount fs/namespace.c:4035 [inline]
+ __do_sys_mount fs/namespace.c:4224 [inline]
+ __se_sys_mount+0x31d/0x420 fs/namespace.c:4201
+ do_syscall_x64 arch/x86/entry/syscall_64.c:63 [inline]
+ do_syscall_64+0xe2/0xf80 arch/x86/entry/syscall_64.c:94
+ entry_SYSCALL_64_after_hwframe+0x77/0x7f
+page last free pid 7133 tgid 7133 stack trace:
+ reset_page_owner include/linux/page_owner.h:25 [inline]
+ free_pages_prepare mm/page_alloc.c:1433 [inline]
+ __free_frozen_pages+0xfd0/0x1160 mm/page_alloc.c:2973
+ kill_f2fs_super+0x609/0x710 fs/f2fs/super.c:5458
+ deactivate_locked_super+0xbc/0x130 fs/super.c:474
+ cleanup_mnt+0x437/0x4d0 fs/namespace.c:1318
+ task_work_run+0x1d9/0x270 kernel/task_work.c:233
+ resume_user_mode_work include/linux/resume_user_mode.h:50 [inline]
+ __exit_to_user_mode_loop kernel/entry/common.c:44 [inline]
+ exit_to_user_mode_loop+0xed/0x480 kernel/entry/common.c:75
+ __exit_to_user_mode_prepare include/linux/irq-entry-common.h:226 [inline]
+ syscall_exit_to_user_mode_prepare include/linux/irq-entry-common.h:256 [inline]
+ syscall_exit_to_user_mode_work include/linux/entry-common.h:159 [inline]
+ syscall_exit_to_user_mode include/linux/entry-common.h:194 [inline]
+ do_syscall_64+0x2b7/0xf80 arch/x86/entry/syscall_64.c:100
+ entry_SYSCALL_64_after_hwframe+0x77/0x7f
+
+Memory state around the buggy address:
+ ffff888032121580: ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff
+ ffff888032121600: ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff
+>ffff888032121680: ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff
+                                                             ^
+ ffff888032121700: ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff
+ ffff888032121780: ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff
+==================================================================
+
